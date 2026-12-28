@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>Corsa dei cavalli</title>
+<meta name="description" content="Gioco della Corsa dei cavalli con le carte italiane, da giocare da soli contro avversari guidati dal computer. Si punta su uno dei quattro cavalli, si girano le carte e il cavallo di quel seme avanza; le carte coperte lungo la pista fanno tornare indietro. Mazzo da quaranta illustrato in stile litografia vintage, ippodromo al tramonto, cavalli animati e organetto.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800&family=Playfair+Display+SC:wght@700;900&display=swap">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<div id="bg"></div><div id="awn"></div>
+<main id="home">
+  <h1>Corsa dei<br>cavalli</h1>
+  <div id="fan"></div>
+  <canvas id="strip"></canvas>
+  <div class="setup"><fieldset id="nr"><legend>Quanti avversari?</legend><button data-n="3">3</button><button data-n="4">4</button><button data-n="5">5</button></fieldset>
+  <button class="big" id="go">In pista!</button>
+  <p class="row"><button class="txt" id="cont" hidden>Riprendi</button><button class="txt" id="rules">Come si gioca</button><button class="txt" id="album">Sfoglia le carte</button></p></div>
+</main>
+<main id="game" hidden>
+  <header><button id="quit" aria-label="Torna al menu"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span id="rd"></span><div id="pot"><i class="coin"></i><b>0</b><small>montepremi</small></div><button id="help" aria-label="Regole"><svg viewBox="0 0 24 24"><path d="M8 9q0-4 4-4t4 4q0 2.500-4 4.500V15M12 19v.1"/></svg></button><button id="snd" aria-label="Audio"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16 9q2 3 0 6M18.500 6.500q4 5.500 0 11"/></svg></button></header>
+  <section id="riv"></section>
+  <div id="merc"><img src="art/p-mercante.webp" alt="Il banditore"><p id="say" aria-live="polite"></p></div>
+  <section id="track"><div id="cols"></div><div id="fin"></div><div id="side"></div><div id="lab"></div><canvas id="cv"></canvas></section>
+  <section id="tab"><div class="piles"><div class="dk"></div><div class="slot"></div></div><div id="board"></div></section>
+  <section id="act"></section>
+  <div id="me"><img src="art/p-tu.webp" alt=""><i class="coin"></i><b id="mc">0</b><span id="hint"></span></div>
+</main>
+<div id="dim"></div><div id="spot"></div><canvas id="fx"></canvas><div id="sheet" hidden></div>
+<script src="rules.js"></script><script src="fx.js"></script><script src="horses.js"></script><script src="app.js"></script>
+</body></html>
