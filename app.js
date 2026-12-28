@@ -31,7 +31,7 @@ function bub(id,t,ms=1700){const e=$(`.rv[data-p="${id}"]`);if(!e)return;e.query
 const hot=id=>document.querySelectorAll('.rv').forEach(e=>e.classList.toggle('hot',e.dataset.p==id)),hint=t=>$('#hint').textContent=t;
 function bg(){const h=innerHeight,g=!$('#game').hidden,hz=g?box($('#track')).top+box($('#track')).height*.06:box($('#strip')).top+box($('#strip')).height*.45,H=Math.max(hz/.632,innerWidth/1.7,g?0:h*.75);$('#bg').style.setProperty('--bw',H*1.7+'px');$('#bg').style.setProperty('--by',hz-H*.632+'px')}
 HH.onGeo=g=>{$('#cols').innerHTML=[1,2,3,4,5,6].map(k=>`<div class="col" style="left:${HH.X(k)}px"></div>`).join('');$('#fin').style.left=HH.X(6)+g.w*.5+2+'px';place();bg()};
-function place(){const g=HH.geo;if(!g.W)return;const sc=Math.min(g.st*.86,g.h*.24,innerWidth<760?40:52);$('#track').style.setProperty('--sc',sc+'px');[...$('#side').children].forEach((e,k)=>e.style.left=HH.X(k+1)-sc/2+'px');[...$('#lab').children].forEach((e,i)=>e.style.top=HH.Y(i)-g.ln*.5-g.lw/.645/2+'px')}
+function place(){const g=HH.geo;if(!g.W)return;const sc=HH.WIDE.matches?Math.min(g.st*.8,g.h*.25,150):Math.min(g.st*.86,g.h*.24,innerWidth<760?40:52);$('#track').style.setProperty('--sc',sc+'px');[...$('#side').children].forEach((e,k)=>e.style.left=HH.X(k+1)-sc/2+'px');[...$('#lab').children].forEach((e,i)=>e.style.top=HH.Y(i)-g.ln*.5-g.lw/.645/2+'px')}
 
 // ---------- scelte del giocatore
 let actR=null;const bar=h=>{$('#act').innerHTML=h};
@@ -58,7 +58,7 @@ async function setup(){phase='setup';const quick=M.race>0;HH.reset();$('#side').
   Snd.call();say(carry?`Nel piatto ci sono già ${carry} gettoni della corsa scorsa!`:M.race==R.RACES-1?'Ultima corsa della giornata. O la va o la spacca!':M.race?`Corsa numero ${M.race+1}, signori! Quota nel piatto.`:'Benvenuti all’ippodromo! Venti gettoni a testa nel piatto.');
   const gf=M.players.filter(p=>p.gift);gf.forEach(p=>delete p.gift);await Promise.all(G.fees.map(([id,f])=>coins(id,'pot',f)));G.pot=fin;all();if(gf.length){say(`Il banco presta 100 gettoni a ${gf.map(p=>p.id=='tu'?'voi':p.name).join(' e ')}. Che cuore!`);await sleep(1300)}
   // i quattro cavalli escono dalle carte
-  const T=box($('#track')),cw=Math.min(T.width*.2,T.height*.42),ex=S.map((s,i)=>{const e=el(cardH({s,v:9},'dn'));$('#lab').append(e);e.classList.add('tp');return e});place();
+  const T=box($('#track')),cw=Math.min(T.width*.2,T.height*(HH.WIDE.matches?.5:.42)),ex=S.map((s,i)=>{const e=el(cardH({s,v:9},'dn'));$('#lab').append(e);e.classList.add('tp');return e});place();
   const big=i=>{const x=T.left+T.width*(.14+i*.24),y=T.top+T.height*.53;return{left:x-cw/2,top:y-cw/.645/2,width:cw,height:cw/.645}},dk=box($('.dk .card')),Bs=ex.map(box);
   await Promise.all(ex.map(async(e,i)=>{Snd.deal();await an(e,[{transform:rel(dk,Bs[i])},{transform:rel(big(i),Bs[i],rnd(-3,3))}],560,{delay:i*90/speed})}));
   const intro={c:'Brindisi, il baio che non si tira mai indietro!',d:'Zecchino, vale tanto oro quanto pesa!',s:'Durlindana, tagliente come il vento!',b:'Nodoso, una vera testa di legno!'};
@@ -91,9 +91,9 @@ async function racing(){say('Cavalli ai nastri… pronti… via!');Snd.call();aw
   bar('');hint('');auto=false}
 
 async function finale(){phase='final';const w=G.winner,pot=G.pot,win=R.pay(M,G);Snd.duck(true);Snd.tempo(1);await sleep(500);$('#dim').classList.add('on');const n=win.tu;
-  $('#spot').innerHTML=`<div class="ry"></div><h2>Vince ${HORSE[w]}!</h2><div class="hs" style="background-image:url(art/h${w}.webp)"></div>${cardH({s:w,v:9},'dn')}<p>${n?`Hai preso ${n} gettoni!`:Object.keys(win).length?(Object.keys(win).length>1?'Incassano ':'Incassa ')+Object.keys(win).map(i=>P(i).name).join(', '):`Nessuno ci credeva: ${pot} gettoni alla prossima corsa`}</p>`;
+  $('#spot').className='win';$('#spot').innerHTML=`<div class="ry"></div><h2>Vince ${HORSE[w]}!</h2><div class="hs" style="background-image:url(art/h${w}.webp)"></div>${cardH({s:w,v:9},'dn')}<p>${n?`Hai preso ${n} gettoni!`:Object.keys(win).length?(Object.keys(win).length>1?'Incassano ':'Incassa ')+Object.keys(win).map(i=>P(i).name).join(', '):`Nessuno ci credeva: ${pot} gettoni alla prossima corsa`}</p>`;
   const c=$('#spot .card');c.style.setProperty('--w','min(38vw,24vh,210px)');an(c,[{transform:'translateY(60vh) rotate(30deg)'},{transform:'none'}],700,{easing:'cubic-bezier(.2,1.3,.4,1)'}).catch(()=>{});an($('#spot .hs'),[{transform:'translateX(-100vw)'},{transform:'none'}],900,{easing:'cubic-bezier(.2,.9,.3,1)'}).catch(()=>{});Snd.hoof(5);Snd.win(true);await sleep(620);c.classList.remove('dn');Snd.flip();FX.confetti();for(let f=0;f<(n?7:3);f++)setTimeout(()=>FX.firework(rnd(.1,.9)*innerWidth,rnd(.1,.45)*innerHeight),f*300);
-  await sleep(2600);bar('<button class="b" data-a="x">Continua</button>');$('#spot').innerHTML='';$('#dim').classList.remove('on');bar('');Snd.duck(false);
+  await sleep(2600);$('#spot').innerHTML='';$('#spot').className='';$('#dim').classList.remove('on');bar('');Snd.duck(false);
   say(Object.keys(win).length?'Si paga! Il banco mantiene sempre la parola.':'Nessun vincitore: il montepremi resta in pista!');if(Object.keys(win).length)num($('#pot b'),0);
   await Promise.all(Object.entries(win).map(([id,v])=>coins('pot',id,v)));rivals();num($('#mc'),me().coins);let bp=-9;riv().forEach((p,i)=>{if(i-bp>1&&(win[p.id]||Math.random()<.5)){bp=i;bub(p.id,pick(RIVALS[p.id][win[p.id]?'win':'lose']),2200)}});await sleep(1700);return win}
 
@@ -105,7 +105,7 @@ async function play(m){stop();M=m;$('#home').hidden=true;$('#game').hidden=false
   $('#riv').innerHTML=riv().map(p=>`<div class="rv" data-p="${p.id}"><img src="${por(p.id)}" alt=""><span>${p.name.split(' ').pop()}</span><small>${coin} <b>${p.coins}</b></small><div class="m"></div></div>`).join('');
   try{for(;;){LS.set('save',M);auto=false;const st=Object.fromEntries(M.players.map(p=>[p.id,p.coins]));await setup();await betting(false);await racing();const w=await finale(),a=await results(st,w);if(a=='again')return play(R.newMatch(nRiv));if(a=='menu')return home();M.race++}}
   catch(e){if(e!==ABORT)throw e}}
-function stop(){[...rej].forEach(r=>r(ABORT));rej.clear();actR=shR=null;auto=false;phase='';$('#sheet').hidden=true;$('#dim').classList.remove('on');$('#spot').innerHTML='';$('#board').className='';HH.reset();Snd.duck(false);Snd.tempo(1)}
+function stop(){[...rej].forEach(r=>r(ABORT));rej.clear();actR=shR=null;auto=false;phase='';$('#sheet').hidden=true;$('#dim').classList.remove('on');$('#spot').innerHTML='';$('#spot').className='';$('#board').className='';HH.reset();Snd.duck(false);Snd.tempo(1)}
 
 // ---------- copertina, regole, album
 function home(){stop();$('#game').hidden=true;$('#home').hidden=false;$('#cont').hidden=!LS.get('save');$('#fan').innerHTML=S.map(s=>cardH({s,v:9},'dn')).join('');[...$('#fan').children].forEach((e,i)=>{setTimeout(()=>e.style.transform=`translateX(${(i-1.5)*44}%) rotate(${(i-1.5)*9}deg)`,250);setTimeout(()=>e.classList.remove('dn'),900+i*190)});bg()}
