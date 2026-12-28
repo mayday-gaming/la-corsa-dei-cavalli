@@ -31,7 +31,7 @@ function bub(id,t,ms=1700){const e=$(`.rv[data-p="${id}"]`);if(!e)return;e.query
 const hot=id=>document.querySelectorAll('.rv').forEach(e=>e.classList.toggle('hot',e.dataset.p==id)),hint=t=>$('#hint').textContent=t;
 function bg(){const h=innerHeight,g=!$('#game').hidden,hz=g?box($('#track')).top+box($('#track')).height*.06:box($('#strip')).top+box($('#strip')).height*.45,H=Math.max(hz/.632,innerWidth/1.7,g?0:h*.75);$('#bg').style.setProperty('--bw',H*1.7+'px');$('#bg').style.setProperty('--by',hz-H*.632+'px')}
 HH.onGeo=g=>{$('#cols').innerHTML=[1,2,3,4,5,6].map(k=>`<div class="col" style="left:${HH.X(k)}px"></div>`).join('');$('#fin').style.left=HH.X(6)+g.w*.5+2+'px';place();bg()};
-function place(){const g=HH.geo;if(!g.W)return;const sc=Math.min(g.st*.86,innerWidth<760?40:52);$('#track').style.setProperty('--sc',sc+'px');[...$('#side').children].forEach((e,k)=>e.style.left=HH.X(k+1)-sc/2+'px');[...$('#lab').children].forEach((e,i)=>e.style.top=HH.Y(i)-g.ln*.5-g.lw/.645/2+'px')}
+function place(){const g=HH.geo;if(!g.W)return;const sc=Math.min(g.st*.86,g.h*.24,innerWidth<760?40:52);$('#track').style.setProperty('--sc',sc+'px');[...$('#side').children].forEach((e,k)=>e.style.left=HH.X(k+1)-sc/2+'px');[...$('#lab').children].forEach((e,i)=>e.style.top=HH.Y(i)-g.ln*.5-g.lw/.645/2+'px')}
 
 // ---------- scelte del giocatore
 let actR=null;const bar=h=>{$('#act').innerHTML=h};
