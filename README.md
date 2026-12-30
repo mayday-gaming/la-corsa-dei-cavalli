@@ -1,37 +1,73 @@
+<div align="center">
+
+<a href="https://mayday-gaming.github.io/la-corsa-dei-cavalli/"><img src="docs/cover.jpg" alt="The horse race board: four horses on a grass track at a fairground, with face-down track cards" width="860"></a>
+
 # La corsa dei cavalli
 
-Il classico gioco con le carte italiane, da giocare nel browser contro avversari guidati dal computer.
+**The classic horse race played with Italian cards, against computer opponents.**
 
-**Gioca:** https://mayday-gaming.github.io/la-corsa-dei-cavalli/
+[![Play in your browser](https://img.shields.io/badge/▶_play-in_your_browser-b03a2e?style=for-the-badge)](https://mayday-gaming.github.io/la-corsa-dei-cavalli/)
 
-![Cavallo di Coppe](art/c9.webp) ![Cavallo di Denari](art/d9.webp)
+![version: 0.1.0](https://img.shields.io/badge/version-0.1.0-3f8f88) ![platform: phone + desktop](https://img.shields.io/badge/platform-phone_+_desktop-555) ![language: Italian](https://img.shields.io/badge/language-Italian-555)
 
-## Come si gioca
+</div>
 
-1. **Quota.** A ogni corsa tutti mettono 20 gettoni nel montepremi.
-2. **Puntate.** Si punta su uno o più cavalli. Meno un cavallo è puntato, più paga.
-3. **Si gira.** Ogni carta fa avanzare di un passo il cavallo di quel seme. Vince chi fa sette passi.
-4. **Carte di pista.** Quando tutti e quattro raggiungono una delle sei carte coperte, si scopre: quel seme torna indietro di uno.
-5. **Rilancio.** Quando un cavallo arriva al quarto passo si riaprono le puntate, una volta sola.
-6. **Si paga.** Chi ha puntato sul vincitore si divide il montepremi in proporzione. Se nessuno l'ha scelto, passa alla corsa dopo.
+A family game from Italian Christmas tables: four horses, one per suit, and a deck of Italian cards that decides who moves. Bet on a horse and hope the cards are on your side.
 
-Dopo cinque corse vince chi ha più gettoni.
+## Features
 
-## Sviluppo
+- Illustrated deck, horse sprites and track
+- Animated horses, particles, generated sound and music
+- Rival AI that bets with its own logic
+- A two-column desktop layout with larger cards and track
 
-HTML, CSS e JavaScript senza dipendenze né build:
+## How to play
+
+1. **Stake.** Every race, everyone puts 20 chips into the pot.
+2. **Bets.** Bet on one or more horses. The fewer bets a horse has, the more it pays.
+3. **Draw.** Every card moves the horse of that suit one step. The first to seven steps wins.
+4. **Track cards.** When all four horses reach one of the six face-down cards, it is turned: that suit goes back one step.
+5. **Raise.** When a horse reaches the fourth step, betting reopens, once.
+6. **Payout.** Whoever bet on the winner shares the pot in proportion. If nobody did, it rolls over to the next race.
+
+After five races, whoever has the most chips wins.
+
+## Run it locally
+
+It is plain HTML, CSS and JavaScript: no dependencies and no build step.
 
 ```sh
-python3 -m http.server 8000
+python3 -m http.server 8000   # then open http://localhost:8000
 ```
 
-| File | Contenuto |
-| --- | --- |
-| `rules.js` | regole e IA, senza accesso alla pagina |
-| `horses.js` | cavalli animati su canvas |
-| `fx.js` | particelle, suoni e musica generati |
-| `app.js` | interfaccia e fasi della partita |
-| `tools/art.py`, `tools/paint.py` | generano carte, cavalli e pista in `art/` |
-| `tools/playtest.py` | gioca una giornata intera in Chromium |
+## Built with
 
-Gli script in `tools/` richiedono `playwright`, `opencv-python-headless` e `numpy`. Lo sfondo, il dorso delle carte e i ritratti non sono generati qui: vengono dal gioco Mercante in fiera.
+- HTML, CSS and JavaScript, no dependencies
+- Canvas for the horses, Web Audio for the sound
+
+## Project layout
+
+| File | Contents |
+| --- | --- |
+| `rules.js` | Rules and AI, with no access to the page |
+| `horses.js` | Animated horses on canvas |
+| `fx.js` | Particles, sounds and generated music |
+| `app.js` | Interface and game phases |
+| `tools/art.py`, `tools/paint.py` | Generate the cards, horses and track in `art/` |
+| `tools/playtest.py` | Plays a whole day in Chromium |
+
+The scripts in `tools/` need `playwright`, `opencv-python-headless` and `numpy`. The background, the card back
+and the portraits come from the sister game [Mercante in fiera](https://github.com/mayday-gaming/mercante-in-fiera).
+
+## Changelog and authors
+
+- What changed in each version: [CHANGELOG.md](CHANGELOG.md)
+- Who made what, and the work by others it uses: [AUTHORS.md](AUTHORS.md)
+
+---
+
+<div align="center">
+
+<sub>Part of <a href="https://mayday-gaming.github.io/"><b>Mayday Gaming</b></a>, hand-made games that run in the browser · made by <a href="https://github.com/its-me-mayday">Luca Maggio</a></sub>
+
+</div>
